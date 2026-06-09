@@ -4,24 +4,38 @@ A fully automated, free-to-run GitHub Actions bot that posts to Bluesky with an 
 
 ## Setup
 
-1.  **Fork or Repo:** Create a new private repository on GitHub and upload these files.
+### Local
+
+1.  Copy `.env.example` to `.env` and fill in your credentials.
+2.  Optionally edit `persona.txt` to change the bot's voice.
+3.  Run: `pip install -r requirements.txt && python bot.py`
+
+### GitHub Actions
+
+1.  Fork or create a private repo and upload these files.
 2.  **Get Keys:**
-    *   **Bluesky:** Go to Settings > App Passwords > Add App Password. (Do not use your main login password).
-    *   **Gemini AI:** Go to [Google AI Studio](https://aistudio.google.com/), create a free API key.
-3.  **GitHub Secrets:**
-    *   Go to your Repo Settings > Secrets and variables > Actions.
-    *   Add `BSKY_HANDLE` (e.g., `user.bsky.social`).
-    *   Add `BSKY_PASSWORD` (the app password from step 2).
-    *   Add `GEMINI_API_KEY`.
-4.  **Activate:**
-    *   Go to the "Actions" tab in your repo.
-    *   Click "Bluesky Egirl Bot" on the left.
-    *   Click "Run workflow" to test it immediately.
-    *   It will now run automatically every 4 hours.
+    *   **Bluesky:** Settings > App Passwords > Add App Password.
+    *   **Gemini AI:** [Google AI Studio](https://aistudio.google.com/) → free API key.
+3.  **GitHub Secrets:** (Settings > Secrets and variables > Actions)
+    *   `BSKY_HANDLE` (e.g., `user.bsky.social`)
+    *   `BSKY_PASSWORD` (app password from step 2)
+    *   `GEMINI_API_KEY`
+4.  **Activate:** Actions tab → "Bluesky Egirl Bot" → "Run workflow" to test.
+    Runs automatically every 4 hours.
 
 ## Customization
 
-Edit `bot.py` to change the `SYSTEM_PROMPT` variable. This controls the personality, style, and "vibe" of the bot.
+Edit `persona.txt` to change the bot's personality. The file is read on every run, so no code changes needed.
+
+## What's Improved
+
+- **Real reply context** — fetches the actual post being replied to, so replies are relevant, not generic.
+- **`.env` support** — run locally with a simple `.env` file instead of setting env vars manually.
+- **External persona file** — `persona.txt` is loaded at runtime. No need to edit `bot.py`.
+- **Type hints** — full type annotations for readability and IDE support.
+- **Proper AT Protocol models** — uses `models.*` objects instead of raw dicts.
+- **Single `update_seen` call** — marks all notifications read at once instead of per-reply.
+- **Graceful error handling** — individual failures don't crash the whole run.
 
 ## Safety Note
 
